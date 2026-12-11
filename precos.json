@@ -1,4 +1,4 @@
-{"atualizado":"2026-12-10",
+{"atualizado":"2026-12-11",
 "marca":{"nome":"Cutelaria CR Mello","fone":"Célio (42)99901-8674 / Eduardo (42)99863-5072","insta":"@c.r.mello","cid":"Ponta Grossa PR"},
 "cats":[
 {"id":"faca","nome":"Faca","multi":false,"opts":[
@@ -37,7 +37,7 @@
 {"id":"qkjjas1","nome":"12 polegadas","valor":300}]},
 {"id":"cabo","nome":"Material do cabo","multi":false,"opts":[
 {"id":"gt42flx","nome":"Madeira estabilizada","valor":200},
-{"id":"cfeti63","nome":"Madeira nobre","valor":100},
+{"id":"cfeti63","nome":"Madeira","valor":100},
 {"id":"s304n9o","nome":"Chifre de cervo","valor":150},
 {"id":"vz9zao2","nome":"Mamute","valor":2000},
 {"id":"75d5hmf","nome":"Crânio de baleia","valor":500},
