@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte sua faca · CR Mello</title>
+<meta name="claude:search" content="Página para o cliente montar o orçamento de uma faca artesanal ou de um billet de mosaico forjado, nas cores preta e areia da cutelaria. Escolhe modelo, aço, comprimento, cabo, bainha, marcas e extras, vê o valor de cada item e o total, compara com quanto quer investir e envia o pedido pelo WhatsApp. Os preços são só de leitura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Courgette&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina de cuteleiro, sóbria e precisa, falando com o cliente.
+   IDEA: a ficha de encomenda que o cliente preenche no balcão, com o recibo ao lado.
+   PICTURE: o recibo ao vivo com o total grande em areia e a régua do quanto cabe no bolso.
+   COLOUR and TYPE: identidade CR Mello: preto da logo + areia das letras; Barlow Condensed + Barlow.
+   LAYOUT: logo no topo; ficha à esquerda, recibo à direita; empilha no celular. */
+:root{color-scheme:dark;--bg:#0c0b0a;--card:#171513;--ink:#ece6da;--mut:#a39a8a;--line:#36312b;--brass:#c4b596;--accent-ink:#14110d;--field:#201d1a;--ok:#9fc98a;--danger:#f08a7e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+@font-face{font-family:'CR Mello Script';src:url(fonts/Courgette-Regular.ttf) format('truetype');font-display:swap}
+.top{border-bottom:1px solid var(--line);padding:18px max(5vw,16px) 16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:84px;height:84px;border-radius:50%;flex:none}
+.top h1{font-family:'CR Mello Script',Courgette,Barlow,cursive;font-weight:400;font-size:clamp(32px,5.4vw,48px);color:var(--brass)}
+.top p{margin:4px 0 0;color:var(--mut)}
+.top a{color:var(--brass);font-weight:600;text-decoration:none}
+@media(max-width:520px){.brand img{width:64px;height:64px}}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h2{font-size:26px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.03em}
+fieldset{border:0;margin:0 0 18px;padding:0}legend{font:600 14px Barlow;color:var(--mut);margin-bottom:6px;padding:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:14px;color:var(--mut)}
+input,select,textarea{display:block;width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:10px 11px;min-height:44px;margin-top:3px}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;background:var(--field);cursor:pointer;color:var(--ink);font-size:15px}
+.chip input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--brass)}
+.chip small{color:var(--brass);font-size:14px;white-space:nowrap}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;font:600 16px Barlow,sans-serif;border-radius:8px;min-height:44px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--field);color:var(--ink);text-decoration:none}
+.pri{background:var(--brass);border-color:var(--brass);color:var(--accent-ink)}
+.pri[aria-disabled=true]{opacity:.45;pointer-events:none}
+.rcpt{position:sticky;top:14px}@media(max-width:860px){.rcpt{position:static}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 0;border-bottom:1px dashed var(--line);vertical-align:top;text-align:left}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.v,th.v{text-align:right;white-space:nowrap;padding-left:10px}
+td .s{color:var(--mut);font-size:14px;display:block}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
+.tot span{font:600 16px Barlow}.tot b{font:700 clamp(34px,6vw,46px) "Barlow Condensed";color:var(--brass);white-space:nowrap}
+.bud{margin-top:14px}.bar{height:12px;border-radius:99px;background:var(--field);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}.bar i.over{background:var(--danger)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.bud p{margin:6px 0 0;font-size:15px}.bud .ok{color:var(--ok)}.bud .over{color:var(--danger)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0;min-height:1.2em}
+.empty{color:var(--mut);font-size:15px;padding:10px 0}
+.hint{color:var(--mut);font-size:14px;margin:12px 0 0}
+[hidden]{display:none!important}
+@media(max-width:520px){.card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="logo.png" alt="Cutelaria CR Mello Artesanal"><div><h1>Monte sua faca</h1><p>Escolha cada detalhe e veja o valor na hora</p></div></div>
+  <a id="insta" href="https://instagram.com/c.r.mello">@c.r.mello</a>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <section class="card" aria-label="Sua encomenda">
+      <h2>Sua encomenda</h2>
+      <fieldset><legend>O que você procura</legend><div class="chips">
+        <label class="chip"><input type="radio" name="modo" value="faca">Faca pronta</label>
+        <label class="chip"><input type="radio" name="modo" value="billet">Billet mosaico forjado</label></div></fieldset>
+      <div class="mf">
+        <fieldset><legend>Faca</legend><div class="row">
+          <label>Modelo<select id="fMod"></select></label>
+          <label>Aço<select id="fAco"></select></label>
+        </div><div class="row" id="sels" style="margin-top:10px"></div></fieldset>
+        <div id="multis"></div>
+      </div>
+      <fieldset class="mb" hidden><legend>Billet</legend>
+        <div class="row" id="bsels"></div>
+        <div class="row" style="margin-top:10px">
+          <label>Medidas desejadas<input id="bMed" placeholder="ex.: 200 x 40 x 6 mm"></label>
+          <label>Peso aproximado<input id="bPeso" placeholder="ex.: 450 g"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Quanto você quer investir? (opcional)</legend>
+        <div class="row">
+          <label>Valor que cabe no bolso<input id="orc" inputmode="decimal" placeholder="ex.: 1.000"></label>
+          <label>Quantidade<input id="qtd" inputmode="numeric" value="1"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Seus dados</legend>
+        <div class="row">
+          <label>Nome<input id="cNome" autocomplete="name"></label>
+          <label>Cidade<input id="cCid" autocomplete="address-level2"></label>
+        </div>
+        <label style="margin-top:10px">Observações<textarea id="obs" placeholder="Nome para gravar, uso da faca, data que precisa…"></textarea></label>
+      </fieldset>
+      <button type="button" id="limpar">Começar de novo</button>
+    </section>
+
+    <section class="card rcpt" aria-label="Resumo">
+      <h2>Resumo</h2>
+      <table><thead><tr><th>Item</th><th class="v">Valor</th></tr></thead><tbody id="rBody"></tbody></table>
+      <div class="tot"><span>Total estimado</span><b id="rTot">R$ 0,00</b></div>
+      <div class="bud" id="bud" hidden><div class="bar"><i id="barI"></i></div><p id="budT"></p></div>
+      <div class="acts">
+        <span id="wpps" style="display:contents"></span>
+        <button type="button" id="copy">Copiar texto</button>
+      </div>
+      <p class="note" id="msg" role="status"></p>
+      <p class="hint" id="rodape">Valores de referência. Frete e prazo são combinados com o artesão, que confirma o orçamento final.</p>
+    </section>
+  </div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const numIn=v=>{let s=String(v??'').trim().replace(/[^\d.,]/g,'');if(!s)return 0;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=+s;return isFinite(n)?n:0};
+const brl=n=>'R$ '+(Math.round(n*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val=(c,x)=>x.valor?brl(x.valor):(c.multi?'a combinar':'sem acréscimo');
+const acoNome=s=>{s=s.trim();if(/^aço/i.test(s))return s[0].toUpperCase()+s.slice(1);if(/^inox$/i.test(s))return 'Aço inox';return 'Damasco '+s};
+let P=null;
+const LQ='crmello-cliente-draft';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const blankQ=()=>({modo:'faca',mod:'',sel:{},extras:[],orc:'',qtd:'1',cNome:'',cCid:'',obs:'',bMed:'',bPeso:''});
+let q=Object.assign(blankQ(),ls.get(LQ)||{});
+const saveQ=()=>ls.set(LQ,q);
+const modoOf=c=>c.modo||'faca';
+const faca=()=>P.cats.find(c=>c.id==='faca');
+const grupos=()=>{const f=faca();return f?[...new Set(f.opts.map(x=>x.grp))]:[]};
+
+function renderSels(){
+  const f=faca(),gs=grupos();
+  if(q.mod&&!gs.includes(q.mod))q.mod='';
+  $('fMod').innerHTML='<option value="">— escolher —</option>'+gs.map(g=>{const m=Math.min(...f.opts.filter(x=>x.grp===g).map(x=>x.valor||0));return `<option value="${esc(g)}"${q.mod===g?' selected':''}>${esc(g)}${m?' · a partir de '+esc(brl(m)):''}</option>`}).join('');
+  const os=f?f.opts.filter(x=>x.grp===q.mod):[];
+  if(q.sel.faca&&!os.some(x=>x.id===q.sel.faca))delete q.sel.faca;
+  $('fAco').disabled=!q.mod;
+  $('fAco').innerHTML=`<option value="">${q.mod?'— escolher —':'escolha o modelo antes'}</option>`+os.map(x=>`<option value="${esc(x.id)}"${q.sel.faca===x.id?' selected':''}>${esc(acoNome(x.nome.slice(q.mod.length)))} · ${esc(brl(x.valor||0))}</option>`).join('');
+  const sel=c=>`<label>${esc(c.nome)}<select data-c="${esc(c.id)}"><option value="">— escolher —</option>${c.opts.map(x=>`<option value="${esc(x.id)}"${q.sel[c.id]===x.id?' selected':''}>${esc(x.nome)} · ${esc(val(c,x))}</option>`).join('')}</select></label>`;
+  $('sels').innerHTML=P.cats.filter(c=>c.id!=='faca'&&!c.multi&&modoOf(c)==='faca').map(sel).join('');
+  $('bsels').innerHTML=P.cats.filter(c=>!c.multi&&modoOf(c)==='billet').map(sel).join('');
+  $('multis').innerHTML=P.cats.filter(c=>c.multi&&modoOf(c)==='faca').map(c=>`<fieldset><legend>${esc(c.nome)} (pode marcar vários)</legend><div class="chips">${c.opts.map(x=>`<label class="chip"><input type="checkbox" data-x="${esc(x.id)}"${q.extras.includes(x.id)?' checked':''}>${esc(x.nome)}<small>${x.valor?'+ '+esc(brl(x.valor)):'a combinar'}</small></label>`).join('')}</div></fieldset>`).join('');
+}
+function applyModo(){const b=q.modo==='billet';for(const e of document.querySelectorAll('.mf'))e.hidden=b;for(const e of document.querySelectorAll('.mb'))e.hidden=!b;
+  for(const r of document.querySelectorAll('input[name=modo]'))r.checked=r.value===q.modo}
+function linhas(){const L=[];if(!P)return L;
+  for(const c of P.cats){if(c.multi||modoOf(c)!==q.modo)continue;const x=c.opts.find(x=>x.id===q.sel[c.id]);
+    if(x)L.push({cat:c.id==='faca'?'Faca':c.nome,nome:c.id==='faca'?q.mod+' · '+acoNome(x.nome.slice(q.mod.length)):x.nome,v:x.valor||0,t:val(c,x)})}
+  if(q.modo==='billet'){if(q.bMed)L.push({cat:'Medidas',nome:q.bMed,info:1});if(q.bPeso)L.push({cat:'Peso',nome:q.bPeso,info:1})}
+  else for(const c of P.cats.filter(c=>c.multi&&modoOf(c)==='faca'))for(const x of c.opts)if(q.extras.includes(x.id))L.push({cat:c.nome,nome:x.nome,v:x.valor||0,t:val(c,x)});
+  return L}
+function calc(){const L=linhas(),un=L.reduce((s,l)=>s+(l.v||0),0),qtd=Math.max(1,Math.round(numIn(q.qtd))||1);return{L,un,qtd,tot:un*qtd}}
+function texto(){const c=calc(),t=[`*Orçamento pelo site · ${P.marca.nome}*`];
+  if(q.cNome)t.push(`Cliente: ${q.cNome}${q.cCid?' · '+q.cCid:''}`);else if(q.cCid)t.push(`Cidade: ${q.cCid}`);
+  t.push(`Tipo: ${q.modo==='billet'?'Billet mosaico forjado':'Faca'}`,'');
+  for(const l of c.L)t.push(l.info?`• ${l.cat}: ${l.nome}`:`• ${l.cat}: ${l.nome} — ${l.t}`);
+  t.push('');if(c.qtd>1)t.push(`Valor por unidade: ${brl(c.un)}`,`Quantidade: ${c.qtd}`);
+  t.push(`*Total estimado: ${brl(c.tot)}*`);
+  const o=numIn(q.orc);if(o)t.push(`Quanto quero investir: ${brl(o)}`);
+  if(q.obs)t.push('',`Obs.: ${q.obs}`);
+  t.push('',`(tabela de preços de ${new Date(P.atualizado+'T12:00').toLocaleDateString('pt-BR')})`);return t.join('\n')}
+function renderR(){const c=calc();
+  let h=c.L.length?c.L.map(l=>`<tr><td>${esc(l.nome)}<span class="s">${esc(l.cat)}</span></td><td class="v">${l.info?'':esc(l.t)}</td></tr>`).join(''):`<tr><td colspan="2" class="empty">Escolha as opções ao lado para ver o valor.</td></tr>`;
+  if(c.L.length&&c.qtd>1)h+=`<tr><td>Valor por unidade × ${c.qtd}</td><td class="v">${esc(brl(c.un))}</td></tr>`;
+  $('rBody').innerHTML=h;$('rTot').textContent=brl(c.tot);
+  const o=numIn(q.orc);$('bud').hidden=!o;
+  if(o){const p=Math.min(100,c.tot/o*100),over=c.tot>o;$('barI').style.width=p+'%';$('barI').className=over?'over':'';
+    $('budT').className=over?'over':'ok';
+    $('budT').textContent=over?`Passou ${brl(c.tot-o)} do que você quer investir. Experimente outro aço, cabo ou tirar um extra.`:`Cabe no seu bolso: sobram ${brl(o-c.tot)}.`}
+  const pronto=c.L.some(l=>!l.info),txt=encodeURIComponent(texto());
+  for(const a of document.querySelectorAll('#wpps a')){a.setAttribute('aria-disabled',String(!pronto));a.href=pronto?'https://wa.me/'+a.dataset.n+'?text='+txt:'#'}
+}
+function fones(){return String(P.marca.fone||'').split(/\s*[\/;|]\s*|\s+ou\s+/i).map(s=>{
+  let n=s.replace(/\D/g,'');if(n.length===10||n.length===11)n='55'+n;
+  const nome=s.replace(/[\d()+\-.\s]+/g,' ').replace(/:/g,'').trim();
+  return{n,nome}}).filter(f=>f.n.length>=12)}
+function renderWpp(){const fs=fones();
+  $('wpps').innerHTML=fs.map((f,i)=>`<a class="btn pri" data-n="${esc(f.n)}" href="#" aria-disabled="true" target="_blank" rel="noopener">${fs.length>1?'WhatsApp '+esc(f.nome||String(i+1)):'Enviar pelo WhatsApp'}</a>`).join('')}
+function renderQ(){applyModo();for(const k of['orc','qtd','cNome','cCid','obs','bMed','bPeso'])$(k).value=q[k]??''}
+function renderAll(){if(!P)return;renderSels();renderQ();renderR()}
+
+document.addEventListener('change',e=>{const t=e.target;if(!P)return;
+  if(t.name==='modo'){q.modo=t.value;applyModo()}
+  else if(t.id==='fMod'){q.mod=t.value;delete q.sel.faca;renderSels()}
+  else if(t.id==='fAco'){if(t.value)q.sel.faca=t.value;else delete q.sel.faca}
+  else if(t.dataset.c!==undefined)q.sel[t.dataset.c]=t.value;
+  else if(t.dataset.x!==undefined){const id=t.dataset.x;q.extras=t.checked?[...new Set([...q.extras,id])]:q.extras.filter(x=>x!==id)}
+  else return;
+  saveQ();renderR()});
+document.addEventListener('input',e=>{const t=e.target;if(!P)return;
+  if(['orc','qtd','cNome','cCid','obs','bMed','bPeso'].includes(t.id)){q[t.id]=t.value;saveQ();renderR()}});
+$('limpar').onclick=()=>{q=blankQ();saveQ();renderAll();$('msg').textContent='Tudo limpo. Pode montar de novo.'};
+$('wpps').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('aria-disabled')==='true'){e.preventDefault();$('msg').textContent='Escolha ao menos uma opção antes de enviar.'}});
+$('copy').onclick=()=>{if(!calc().L.length){$('msg').textContent='Escolha ao menos uma opção antes de copiar.';return}
+  navigator.clipboard.writeText(texto()).then(()=>$('msg').textContent='Texto copiado. Cole na conversa do WhatsApp ou do Instagram.').catch(()=>$('msg').textContent='Não consegui copiar aqui.')};
+
+$('rBody').innerHTML='<tr><td colspan="2" class="empty">Carregando a tabela de preços…</td></tr>';
+fetch('precos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{P=d;
+  const ig=String(P.marca.insta||'').replace(/^@/,'');if(ig){$('insta').href='https://instagram.com/'+encodeURIComponent(ig);$('insta').textContent='@'+ig}
+  renderWpp();renderAll()}).catch(()=>{$('rBody').innerHTML='<tr><td colspan="2" class="empty">Não consegui carregar os preços. Recarregue a página.</td></tr>'});
+}
+</script>
+</body>
+</html>
